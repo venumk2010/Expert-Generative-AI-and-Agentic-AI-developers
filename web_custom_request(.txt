@@ -1,0 +1,105 @@
+https://support.google.com/youtube/answer/6304294?hl=en - Cancel Website Learners sub
+
+web_custom_request(
+    "RequestName",
+    "URL=<URL>",
+    "Method=<HTTP_Method>",
+    "TargetFrame=",
+    "Resource=0",
+    "RecContentType=<Content_Type>",
+    "Referer=<Referer_URL>",
+    "Mode=HTTP",
+    "EncType=<Encoding_Type>",
+    "Body=<Request_Body>",
+    LAST);
+
+Key Parameters
+RequestName: A unique name for the request.
+URL: The endpoint URL for the request.
+Method: HTTP method (e.g., GET, POST, PUT, DELETE).
+RecContentType: Expected content type of the response (e.g., application/json).
+EncType: Encoding type for the request body (e.g., application/json or application/x-www-form-urlencoded).
+Body: The actual payload for the request (used in POST, PUT, etc.).
+LAST: Indicates the end of the function call.
+
+Ex: 
+
+web_custom_request(
+    "CreateUser",
+    "URL=https://api.example.com/users",
+    "Method=POST",
+    "RecContentType=application/json",
+    "EncType=application/json",
+    "Body={\"name\":\"John Doe\",\"email\":\"john.doe@example.com\"}",
+    LAST);
+
+
+ttribute	Details
+URL	The location of the web page to load. The URL can be any of the following protocols: HTTP, HTTPS, or FTP. For authentication, include both the user name and the password in the URL attribute using the following format: ftp://username:password@server/dir/path.
+Method	Any method supported by the HTTP protocol.
+TargetFrame	The name of the frame containing the current link or resource. See TargetFrame for more information.
+EncType	
+The encoding method used.
+
+EncType specifies a Content–Type, such as "text/html", to be specified as the value of the "Content–Type" REQUEST header for the current replay. web_custom_request performs no body encoding.
+
+Any EncType specification silently overrides any web_add_[auto_]header for Content–Type. If "EncType=" (empty value) is specified, no "Content–Type" request header is generated. If "EncType" is omitted, any applicable web_add_[auto_]header is used. If there is no header and "Method=POST", then "application/x–www–form–urlencoded" is used as a default. Otherwise, no Content–Type request header is generated.
+
+The Body argument specifies the body to be used as is. If body encoding is required, it should be applied already to the Body argument as entered in the script. Therefore, specifying an EncType that does not match the body may cause a server–side error. In general, it is recommended that you do not edit the EncType as recorded.
+
+RecContentType	specifies the "Content–Type" RESPONSE header value as recorded, for example, text/html, application/x–javascript. The RecContentType value is used when the Resource attribute is not specified for determining whether the target URL is a resource or not. For details, see below and see RecContentType and Resource.
+Referer	The referring web page. The page that referred to the current page. If the location was explicitly expressed, this attribute is omitted.
+Body, BodyBinary, BodyUnicode, or RAW_BODY_START	One or more of these attributes contains the body of the request. See Body Attribute.
+Raw Body	A pointer to the request body is passed to the function. See Raw Body Attribute.
+BodyFilePath	
+The pathname of the file to be passed as the body of the request. Either specify a full pathname or a pathname relative to the script folder.
+
+BodyFilePath cannot be used together with Body, or any Body Attribute or Raw Body Attribute: BodyBinary, BodyUnicode, or RAW_BODY_START.
+
+Resource	
+"Resource=1" indicates that the URL is a resource. Failures in downloading resources are reported as warnings rather than errors. Whether to download resources or not is controlled by the "Download non–HTML resources" runtime setting. The response is not parsed as HTML.
+
+"Resource=0" indicates that the URL is not a resource. If required, the response is parsed as HTML.
+
+ResourceByteLimit	See ResourceByteLimit.
+Snapshot	The file name of the snapshot file.
+Mode	The Recording Level: HTML or HTTP. See Recording Level / Mode (Web).
+ExtraResBaseDir	
+The base URL for resolving relative URLs within the EXTRARES group. URLs can be absolute (like "http://weather.abc.com/weather/forecast.jsp?locCode=LFPO") or relative (like "forecast.jsp?locCode=LFPO").
+
+The actual downloading of URLs is always performed using absolute URLs, so that relative URLs must be resolved using another (absolute) URL as a "base". For example, resolving the relative "forecast.jsp?locCode=LFPO" using "http://weather.abc.com/weather/" as a base will yield "http://weather.abc.com/weather/forecast.jsp?locCode=LFPO".
+
+By default, when "ExtraResBaseDir" is not specified, the primary URL of the function is used.
+
+UserAgent	
+"User–Agent" is the name of an HTTP header identifying the application, usually a browser, which represents the user in the interaction with the server.
+
+For example, the header "User–Agent: Mozilla/4.0 (compatible; MSIE 6.0; Windows NT 5.0)" identifies Microsoft Internet Explorer 6.0 for Windows NT. Other User–Agent strings are used for different browsers and for other, non–browser applications. Usually, all requests from an application use the same User–Agent value, which the recorder specifies as a runtime setting. However, even within a regular browser session, there may be non–browser components (for example, Active–X) that interact with a server directly, and usually have a different User–Agent string than the browser.
+
+Specifying a UserAgent indicates that this is such a non–browser request. The specified string is used in the "User–Agent:" HTTP header, and affects the Replay's behavior in some points, for example, by not using the browser cache, assuming the specified URLs are resources, etc. No check is made to verify that the specified value is different than that of the browser.
+
+ContentEncoding	Requests that the request body by encoded (e.g., compressed) using the specified method (for example, gzip or deflate), and that the corresponding "Content–Encoding:" HTTP header be sent along with the request.
+ResponseTime	
+Saves the response time to the specified parameter. The response time is the difference between when the request is sent and when the response is received.
+
+Note:
+
+Not supported in Java.
+On Linux load generators, not supported for HTTP 1.1.
+
+
+*********************
+
+Web_submit_Data
+
+List of Attributes	
+The following attributes are supported:
+
+Method: The form submission method: POST or GET (default: POST).
+EncType: The encoding method used.
+EncodeAtSign: Encode the "@" sign as in its ASCII representation. The possible values are Yes or No.
+TargetFrame: The name of the frame containing the current link or resource. Click TargetFrame for more information.
+RecContentType: The content type, for example, text/html.
+Referer: The URL of the referring web page. The page that referred to the current page. If the location was explicitly expressed, this attribute is omitted.
+Mode: The Recording Level: HTML or HTTP. Click Recording Level / Mode (Web) for more information.
+UserAgent: Identifies a component other than the browser that will execute the step, for example, an ActiveX component running under the browser. This user agent header is sent for the requests made by the step. No check is made to confirm that the user agent argument matches the browser's User-Agent Runtime Setting. Non-browser steps do not affect the emulated browser context, nor do they build a new context from the result.
